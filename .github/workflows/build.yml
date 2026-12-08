@@ -130,13 +130,13 @@ jobs:
           name: coverage
           path: coverage
 
-  # the only job with an OIDC token: it uploads the coverage of `test` without
-  # running the checked out code, and skips merge groups, which can contain
-  # fork code
+  # holds the OIDC token for the coverage upload instead of `test`: it uploads
+  # the coverage of a successful `test` without running the checked out code,
+  # and skips merge groups, which can contain fork code
   codecov:
     needs:
       - test
-    if: ${{ !cancelled() && github.event_name != 'merge_group' && needs.test.result != 'skipped' }}
+    if: github.event_name != 'merge_group' && needs.test.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
