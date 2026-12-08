@@ -341,6 +341,9 @@ jobs:
   release:
     needs:
       - test-success
+    # merge groups run with write permissions and can contain fork code, which
+    # this job would run from the merged tree with persisted credentials
+    if: github.event_name != 'merge_group'
 
     runs-on: ubuntu-latest
 
@@ -369,7 +372,7 @@ jobs:
           show-progress: false
 
       - name: fetch pr
-        if: ${{github.event_name == 'pull_request' || github.event_name == 'merge_group'}}
+        if: ${{github.event_name == 'pull_request'}}
         env:
           REF: ${{ github.ref }}
         run: |
