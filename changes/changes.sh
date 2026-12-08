@@ -49,23 +49,28 @@ pull_request_labeled() {
 # Succeeds when every pull request of the merge group has the skip label.
 # The pull requests are read from the subjects of the commits between the base and the
 # group head, `(#123)` for squash merges and `Merge pull request #123` for merge commits,
-# because the group ref only names its last pull request. Each pull request must also be in
-# the merge queue, so a subject citing an older, labeled pull request can't skip the build.
-# A commit without a pull request number or a failing lookup never skips.
+# because the group ref only names its last pull request. A subject only names a pull
+# request, so each one must also be in the merge queue with this very commit as its queue
+# entry's head commit, which GitHub sets, so a label of another queued pull request can't
+# skip the build. A commit without a pull request number or a failing lookup never skips.
 merge_group_labeled() {
   local number_re='\(#([0-9]+)\)$'
   local merge_re='^Merge pull request #([0-9]+)'
   # shellcheck disable=SC2016 # GraphQL variables, not shell expansions
   local query='query($owner: String!, $name: String!, $number: Int!) {
     repository(owner: $owner, name: $name) {
-      pullRequest(number: $number) { isInMergeQueue labels(first: 100) { nodes { name } } }
+      pullRequest(number: $number) {
+        isInMergeQueue
+        mergeQueueEntry { headCommit { oid } }
+        labels(first: 100) { nodes { name } }
+      }
     }
   }'
-  local subjects subject number pr
-  subjects="$(gh api --paginate "repos/${REPOSITORY}/compare/${BASE_SHA}...${HEAD_SHA}" \
-    --jq '.commits[].commit.message | split("\n")[0]')" || return 1
-  [[ -n "${subjects}" ]] || return 1
-  while IFS= read -r subject; do
+  local commits sha subject number pr
+  commits="$(gh api --paginate "repos/${REPOSITORY}/compare/${BASE_SHA}...${HEAD_SHA}" \
+    --jq '.commits[] | .sha + " " + (.commit.message | split("\n")[0])')" || return 1
+  [[ -n "${commits}" ]] || return 1
+  while IFS=' ' read -r sha subject; do
     if [[ "${subject}" =~ ${number_re} || "${subject}" =~ ${merge_re} ]]; then
       number="${BASH_REMATCH[1]}"
     else
@@ -75,10 +80,14 @@ merge_group_labeled() {
     pr="$(gh api graphql -f query="${query}" -f owner="${REPOSITORY%%/*}" \
       -f name="${REPOSITORY#*/}" -F number="${number}" --jq '.data.repository.pullRequest')" \
       || return 1
-    jq -e --arg label "${SKIP_LABEL}" \
-      '.isInMergeQueue and ([.labels.nodes[].name] | index($label) != null)' \
+    if ! jq -e --arg sha "${sha}" '.isInMergeQueue and .mergeQueueEntry.headCommit.oid == $sha' \
+      <<< "${pr}" > /dev/null; then
+      echo "Pull request #${number} isn't queued with commit ${sha}"
+      return 1
+    fi
+    jq -e --arg label "${SKIP_LABEL}" '[.labels.nodes[].name] | index($label) != null' \
       <<< "${pr}" > /dev/null || return 1
-  done <<< "${subjects}"
+  done <<< "${commits}"
 }
 
 if [[ "${EVENT_NAME}" != 'pull_request' && "${EVENT_NAME}" != 'merge_group' ]]; then
