@@ -232,8 +232,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@containerbase/istanbul-reports-html':
-        specifier: 2.0.27
-        version: 2.0.27
+        specifier: 2.0.28
+        version: 2.0.28
       '@containerbase/oxlint-plugin':
         specifier: 1.1.0
         version: 1.1.0(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
@@ -499,8 +499,8 @@ packages:
       zod:
         optional: true
 
-  '@containerbase/istanbul-reports-html@2.0.27':
-    resolution: {integrity: sha512-gQJGzGmYJOcOwMp143lpZFx6IMfYIPhjqTbfc0rU6HamN4mS3x2PwMSRlFGJe9pBIU3VpE8swgpUBCk4bVSZ9w==}
+  '@containerbase/istanbul-reports-html@2.0.28':
+    resolution: {integrity: sha512-lszXDSuIeeCZ30VEVAjBUsomhLwOZwlepKJw9Cm4Upkw84bIFaiCFroLi1UH4YSfIUlO041+8h1ze33QbRq+qQ==}
     engines: {node: ^22.11.0 || >=24.0.0, pnpm: '>=10.0.0'}
 
   '@containerbase/oxlint-plugin@1.1.0':
@@ -4898,7 +4898,7 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
-  '@containerbase/istanbul-reports-html@2.0.27':
+  '@containerbase/istanbul-reports-html@2.0.28':
     dependencies:
       istanbul-reports: 3.2.0
 
