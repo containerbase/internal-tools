@@ -4,14 +4,9 @@ on:
   push:
     branches:
       - main
+  # the `ci:skip-build` label skips the e2e tests, re-run the workflow after
+  # changing it
   pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
-      # the `ci:skip-build` label skips or restores the e2e tests
-      - labeled
-      - unlabeled
   merge_group:
 
 concurrency:

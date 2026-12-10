@@ -41,9 +41,13 @@ paths_skip() {
 }
 
 # Succeeds when the pull request has the skip label.
-# The labels come from the event payload.
+# The labels are read live, not from the event payload, so re-running the workflow picks
+# up a label added or removed since the run started. A failing lookup never skips.
 pull_request_labeled() {
-  jq -e --arg label "${SKIP_LABEL}" 'index($label) != null' <<< "${PR_LABELS}" > /dev/null
+  local labels
+  labels="$(gh api --paginate "repos/${REPOSITORY}/issues/${PR_NUMBER:?}/labels" \
+    --jq '.[].name')" || return 1
+  grep -qxF -- "${SKIP_LABEL}" <<< "${labels}"
 }
 
 # Succeeds when every pull request of the merge group has the skip label.

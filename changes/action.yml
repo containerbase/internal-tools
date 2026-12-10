@@ -2,7 +2,7 @@ name: 'Changes'
 description: >-
   Checks if a pull request or merge group needs the build.
   The build is skipped when every pull request has the skip label or when all changed files match the skip paths.
-  Needs the `pull-requests: read` permission for the label lookup of merge groups.
+  Needs the `pull-requests: read` permission for the label lookup.
 inputs:
   skip-paths:
     description: 'File with one extended regex per line for the paths which do not need the build, always read from the base commit so a pull request cannot skip its own build'
@@ -13,7 +13,7 @@ inputs:
     required: false
     default: 'ci:skip-build'
   token:
-    description: 'GitHub token to read the pull requests of a merge group'
+    description: 'GitHub token to read the labels of the pull request or the pull requests of a merge group'
     required: false
     default: ${{ github.token }}
 
@@ -37,7 +37,7 @@ runs:
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         HEAD_SHA: ${{ github.sha }}
         REPOSITORY: ${{ github.repository }}
-        PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
         SKIP_PATHS: ${{ inputs.skip-paths }}
         SKIP_LABEL: ${{ inputs.skip-label }}
         GH_TOKEN: ${{ inputs.token }}
