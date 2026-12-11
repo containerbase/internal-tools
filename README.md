@@ -92,7 +92,8 @@ Empty lines and `#` comments are ignored, a file without patterns never skips th
 For merge groups, the pull requests are read from the subjects of the commits between the base and the group head (`(#123)` or `Merge pull request #123`) and all of them need the label.
 A commit without a pull request number or a failing lookup never skips the build.
 For merge groups, each of these pull requests must also be in the merge queue with that commit as its queue entry's head commit, so neither a subject citing an older pull request nor the label of a pull request outside the group can skip the build.
-The labels are read live, not from the event payload, so after adding or removing the label, re-run the workflow.
+The labels are read live, not from the event payload, so after adding or removing the label, re-run all jobs of the workflow: re-running only the failed jobs keeps the old result.
+Live labels need `v5.6.0` or later.
 A failing label lookup never skips the build.
 The action needs a checkout and the `pull-requests: read` permission for the label lookup.
 It fetches the base commit without credentials, so it only supports public repositories or a checkout with persisted credentials.
@@ -105,7 +106,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: containerbase/internal-tools/changes@v5.5.4
+  - uses: containerbase/internal-tools/changes@v5.6.0
     id: changes
     with:
       skip-paths: .github/build-skip-paths # default
