@@ -113,6 +113,7 @@ jobs:
         run: |
           pnpm oxlint --format github
           pnpm oxfmt
+          pnpm lint:markdown
 
       - run: pnpm compile
 
