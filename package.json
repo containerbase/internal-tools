@@ -14,8 +14,10 @@
     "build": "run-s compile",
     "clean": "rimraf dist/",
     "compile": "node tools/compile.js",
-    "lint": "run-s oxfmt oxlint",
-    "lint-fix": "run-s oxfmt-fix oxlint-fix",
+    "lint": "run-s oxfmt oxlint lint:markdown",
+    "lint-fix": "run-s oxfmt-fix oxlint-fix lint-fix:markdown",
+    "lint:markdown": "markdownlint-cli2 '**/*.md'",
+    "lint-fix:markdown": "markdownlint-cli2 --fix '**/*.md'",
     "oxfmt": "oxfmt --check",
     "oxfmt-fix": "oxfmt",
     "oxlint": "oxlint",
@@ -62,6 +64,7 @@
     "jest-extended": "7.0.0",
     "lint-staged": "17.7.0",
     "luxon": "3.7.2",
+    "markdownlint-cli2": "0.24.2",
     "nock": "14.0.17",
     "npm-run-all2": "9.1.0",
     "oxfmt": "0.82.0",
@@ -73,6 +76,9 @@
     "typescript": "7.0.2",
     "vite": "8.4.2",
     "vitest": "4.1.12"
+  },
+  "peerDependencies": {
+    "markdownlint": "*"
   },
   "engines": {
     "node": ">=24.11.0",
