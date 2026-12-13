@@ -84,5 +84,5 @@
     "node": ">=24.11.0",
     "pnpm": ">=10.0.0"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
