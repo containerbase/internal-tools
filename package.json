@@ -47,7 +47,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@containerbase/istanbul-reports-html": "2.0.29",
+    "@containerbase/istanbul-reports-html": "2.0.31",
     "@containerbase/oxlint-plugin": "1.1.0",
     "@semantic-release/git": "11.0.1",
     "@semantic-release/github": "12.0.11",
@@ -67,14 +67,14 @@
     "markdownlint-cli2": "0.24.2",
     "nock": "14.0.17",
     "npm-run-all2": "9.1.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "rimraf": "6.1.5",
     "rolldown": "1.5.0",
     "semantic-release": "25.0.9",
     "typescript": "7.0.2",
-    "vite": "8.4.2",
+    "vite": "8.4.3",
     "vitest": "4.1.12"
   },
   "peerDependencies": {
