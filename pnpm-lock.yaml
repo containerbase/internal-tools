@@ -505,6 +505,15 @@ packages:
       zod:
         optional: true
 
+  '@containerbase/base@15.1.53':
+    resolution: {integrity: sha512-6lfPzZT621BLtueYs/c1LR3JBv5qEBc3AHIY36CTFZBIa8P0Y4Z8SEGnbwsyVg3XcC7iz2Rpgtm8E6Y7t1GsXg==}
+    engines: {node: '>=24.10.0'}
+    peerDependencies:
+      zod: ^4.0.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
   '@containerbase/istanbul-reports-html@2.0.32':
     resolution: {integrity: sha512-ESBRUldxHl3pJOnIJnRzTXuZcGqO53vPJDwUKeWNZL5SCt5IZfpuLEGYtUUkVS/8rSZ8yZcUmI/9/2U5S1gkIw==}
     engines: {node: ^22.11.0 || >=24.0.0, pnpm: '>=10.0.0'}
@@ -5029,6 +5038,12 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
+  '@containerbase/base@15.1.53(zod@4.6.7)':
+    dependencies:
+      semver: 7.8.6
+    optionalDependencies:
+      zod: 4.6.7
+
   '@containerbase/istanbul-reports-html@2.0.32':
     dependencies:
       istanbul-reports: 3.2.0
@@ -5636,7 +5651,7 @@ snapshots:
 
   '@renovatebot/osv-offline-db@4.5.13(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.52(zod@4.6.7)
+      '@containerbase/base': 15.1.53(zod@4.6.7)
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
