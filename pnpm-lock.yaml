@@ -505,6 +505,15 @@ packages:
       zod:
         optional: true
 
+  '@containerbase/base@15.1.64':
+    resolution: {integrity: sha512-Ij1KW4U4GvVOFlKGV5SX4hSGTyzr3sfjuZx3aTw3QeKDnJO8+XEb+tq1LeQUcKR39Q8CIoCwbmRHrQ1Srnx+uw==}
+    engines: {node: '>=24.10.0'}
+    peerDependencies:
+      zod: ^4.0.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
   '@containerbase/istanbul-reports-html@2.0.34':
     resolution: {integrity: sha512-EB+KyAzQL3IWoIS+bN7GaV+LTrsUMXfJO8CkGtFdNwm/jdvzYzDnywegTt2CZw2BUt0OEGc9Bs0tI8U2E/9u3w==}
     engines: {node: ^22.11.0 || >=24.0.0, pnpm: '>=10.0.0'}
@@ -2501,8 +2510,8 @@ packages:
     resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
-  glob@15.0.11:
-    resolution: {integrity: sha512-MmWlt9JQWYHxIdc/963VxCNq92+3+N3urJ5rTzMba3qwHxL8GLUww7++vWLluJiA3B2kUus3/pQpZ0w9r07GyQ==}
+  glob@15.0.12:
+    resolution: {integrity: sha512-Ahx4V6mD0SUirAdkdd/PyxUIsoO0GOJH2gdqqkd6/X/6dGVay2G64j9V3hcFMRFEhCPLdXE3UXjV6dmDaWfi6w==}
     engines: {node: 20 || >=22}
 
   glob@6.0.4:
@@ -4968,6 +4977,12 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
+  '@containerbase/base@15.1.64(zod@4.6.7)':
+    dependencies:
+      semver: 7.8.6
+    optionalDependencies:
+      zod: 4.6.7
+
   '@containerbase/istanbul-reports-html@2.0.34':
     dependencies:
       istanbul-reports: 3.2.0
@@ -5563,7 +5578,7 @@ snapshots:
 
   '@renovatebot/osv-offline-db@4.5.13(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.63(zod@4.6.7)
+      '@containerbase/base': 15.1.64(zod@4.6.7)
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
@@ -6815,7 +6830,7 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.3
 
-  glob@15.0.11:
+  glob@15.0.12:
     dependencies:
       minimatch: 11.0.23
       path-scurry: 4.1.5
@@ -8527,7 +8542,7 @@ snapshots:
 
   rimraf@6.1.6:
     dependencies:
-      glob: 15.0.11
+      glob: 15.0.12
       package-json-from-dist: 1.0.1
 
   roarr@2.15.4:
