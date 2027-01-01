@@ -76,7 +76,7 @@ It is configured by `eol` in `builder.json` (see `schema.json`), without it the 
 The command sets the outputs `changed` and `summary`, a markdown list to use as pull request body. With `dry-run: true` it only logs the result.
 
 ```yml
-- uses: containerbase/internal-tools@v5.5.4
+- uses: containerbase/internal-tools@v5.6.18
   id: trigger
   with:
     command: trigger-file
@@ -106,7 +106,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: containerbase/internal-tools/changes@v5.6.0
+  - uses: containerbase/internal-tools/changes@v5.6.18
     id: changes
     with:
       skip-paths: .github/build-skip-paths # default
