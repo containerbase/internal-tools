@@ -70,7 +70,7 @@
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "rolldown": "1.6.0",
     "semantic-release": "25.0.9",
     "typescript": "7.1.2",
